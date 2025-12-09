@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital KYC - Bank App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container mt-5">
+    <div class="row justify-content-center">
+      <div class="col-md-10">
+        <div class="card shadow">
+          <div class="card-header bg-gradient-primary text-white">
+            <div class="row align-items-center">
+              <div class="col text-center">
+                <div class="logo mb-2">
+                  <i class="bi bi-bank fs-1"></i>
+                </div>
+                <h3 class="fw-bold">Digital KYC Platform</h3>
+                <p class="mb-2">Secure and fast onboarding for youth and new customers</p>
+              </div>
+            </div>
+            <div class="d-flex justify-content-center" style="margin-top: 20px;">
+              <button type="button" class="btn btn-primary" 
+                      onclick="logout()">
+                <i class="bi bi-box-arrow-right me-2"></i>Logout
+              </button>
+            </div>
+
+          </div>
+          <div class="card-body">
+            <!-- KYC Status -->
+            <div id="kycStatus" class="alert alert-info mb-4">
+              <h5><i class="bi bi-info-circle me-2"></i>KYC Status: Not Started</h5>
+              <p class="mb-0">Complete your KYC verification to access banking services.</p>
+            </div>
+
+            <!-- KYC Guidelines -->
+            <div class="mb-4">
+              <h5 class="text-dark mb-3">
+                <i class="bi bi-file-earmark-text me-2"></i><b>KYC Guidelines</b>
+              </h5>
+
+              <div class="accordion" id="guidelinesAccordion">
+                <div class="accordion-item">
+                  <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#documents">
+                      <strong>Acceptable KYC Documents</strong>
+                    </button>
+                  </h2>
+                  <div id="documents" class="accordion-collapse collapse show" data-bs-parent="#guidelinesAccordion">
+                    <div class="accordion-body">
+                      <div class="row">
+                        <div class="col-md-6">
+                          <h6 class="text-success"><i class="bi bi-house-door me-2"></i>Address Proof:</h6>
+                          <ul class="list-group list-group-flush">
+                            <li class="list-group-item">1. Aadhaar Card</li>
+                            <li class="list-group-item">2. Passport</li>
+                            <li class="list-group-item">3. Voter ID</li>
+                          </ul>
+                        </div>
+                        <div class="col-md-6">
+                          <h6 class="text-success"><i class="bi bi-person-check me-2"></i>Proof of Identity:</h6>
+                          <ul class="list-group list-group-flush">
+                            <li class="list-group-item">1. PAN Card</li>
+                            <li class="list-group-item">2. Aadhaar Card</li>
+                            <li class="list-group-item">3. Passport</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#requirements">
+                      <strong>Important Requirements</strong>
+                    </button>
+                  </h2>
+                  <div id="requirements" class="accordion-collapse collapse" data-bs-parent="#guidelinesAccordion">
+                    <div class="accordion-body">
+                      <div class="alert alert-warning">
+                        <h6><i class="bi bi-exclamation-triangle me-2"></i>Mandatory Documents:</h6>
+                        <p class="mb-2">• Furnishing PAN Card and Aadhaar Card is mandatory for accounts opened digitally.</p>
+                        <p class="mb-2">• Customers need to upload their passport size photograph to complete the digital KYC process.</p>
+                        <p class="mb-2">• Passport must have minimum 6 months validity at the time of submission.</p>
+                        <p class="mb-2">• Photograph uploaded must match with the real-time photo clicked on the app.</p>
+                        <p class="mb-0"><strong>• Each customer gets 3 attempts at each KYC stage.</strong></p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#process">
+                      <strong>KYC Process Overview</strong>
+                    </button>
+                  </h2>
+                  <div id="process" class="accordion-collapse collapse" data-bs-parent="#guidelinesAccordion">
+                    <div class="accordion-body">
+                      <ol>
+                        <li><strong>Enter Details:</strong> Provide your personal information</li>
+                        <li><strong>Select Document:</strong> Choose your KYC document type</li>
+                        <li><strong>Scan Document:</strong> Upload or capture document photo</li>
+                        <li><strong>Upload Photograph:</strong> Submit passport-size photo</li>
+                        <li><strong>Live Verification:</strong> Take real-time photo for verification</li>
+                        <li><strong>Submit & Verify:</strong> Complete the process</li>
+                      </ol>
+                      <p class="text-muted mt-2">The entire process should complete within 15-20 seconds per step.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Start KYC Button -->
+            <div class="text-center">
+              <button type="button" id="startKycBtn" class="btn btn-success btn-lg" onclick="startKYC()">
+                <i class="bi bi-play-circle me-2"></i>Start KYC Verification
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function startKYC() {
+      window.location.href = 'kyc.html';
+    }
+
+    function logout() {
+      // Clear login status from localStorage
+      localStorage.removeItem('isLoggedIn');
+      // Redirect to login page
+      window.location.href = 'login.html';
+    }
+
+    // Check login status and KYC status on page load
+    window.addEventListener('load', function() {
+      // Check if user is logged in
+      if (localStorage.getItem('isLoggedIn') !== 'true') {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      // Fetch latest KYC status from server
+      const phoneNumber = localStorage.getItem('phoneNumber');
+      if (phoneNumber) {
+        fetch(`/submissions?phoneNumber=${phoneNumber}`)
+          .then(response => response.json())
+          .then(submissions => {
+            // Get the latest submission (assuming the most recent one)
+            const latestSubmission = submissions.sort((a, b) => b.id - a.id)[0];
+            const kycStatus = latestSubmission ? latestSubmission.status : 'not_started';
+            updateKYCStatus(kycStatus);
+          })
+          .catch(error => {
+            console.error('Error fetching KYC status:', error);
+            updateKYCStatus('not_started');
+          });
+      } else {
+        updateKYCStatus('not_started');
+      }
+    });
+
+    function updateKYCStatus(kycStatus) {
+      const statusDiv = document.getElementById('kycStatus');
+
+      if (kycStatus === 'approved') {
+        statusDiv.className = 'alert alert-success mb-4';
+        statusDiv.innerHTML = `
+          <h5><i class="bi bi-check-circle me-2"></i>KYC Status: Approved</h5>
+          <p class="mb-0">Your KYC verification has been successfully completed. You can now access all banking services.</p>
+        `;
+      } else if (kycStatus === 'processing') {
+        statusDiv.className = 'alert alert-warning mb-4';
+        statusDiv.innerHTML = `
+          <h5><i class="bi bi-clock me-2"></i>KYC Status: Processing</h5>
+          <p class="mb-0">Your KYC verification is being processed. Please wait for the results.</p>
+        `;
+      } else if (kycStatus === 'failed') {
+        statusDiv.className = 'alert alert-danger mb-4';
+        statusDiv.innerHTML = `
+          <h5><i class="bi bi-x-circle me-2"></i>KYC Status: Failed</h5>
+          <p class="mb-0">Your KYC verification failed. Please try again or contact support.</p>
+        `;
+      } else {
+        // not_started
+        statusDiv.className = 'alert alert-info mb-4';
+        statusDiv.innerHTML = `
+          <h5><i class="bi bi-info-circle me-2"></i>KYC Status: Not Started</h5>
+          <p class="mb-0">Complete your KYC verification to access banking services.</p>
+        `;
+      }
+
+      // Handle button state based on KYC status
+      const startBtn = document.getElementById('startKycBtn');
+      if (kycStatus === 'approved' || kycStatus === 'processing') {
+        startBtn.disabled = true;
+        startBtn.className = 'btn btn-secondary btn-lg';
+      } else {
+        startBtn.disabled = false;
+        startBtn.className = 'btn btn-success btn-lg';
+      }
+    }
+  </script>
+</body>
+</html>

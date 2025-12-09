@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital KYC - Bank App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container mt-5">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-gradient-primary text-white text-center">
+                <div class="logo mb-2">
+                    <i class="bi bi-bank fs-1"></i> <!-- Bank icon as logo -->
+                </div>
+                <h3 class="fw-bold">Digital KYC Verification</h3>
+                <p class="mb-2">Secure and fast onboarding for youth and new customers</p>
+                <button type="button" style="margin-top: 10px;" class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#helpModal">
+                  <i class="bi bi-question-circle"></i> Help
+                </button>
+            </div>
+          <div class="card-body">
+            <!-- Progress Bar -->
+            <div class="progress mb-2">
+              <div class="progress-bar" id="progressBar" style="width: 14%;"></div>
+            </div>
+            <div id="progressText" class="text-center fw-bold text-primary mb-4">Step 1 of 7</div>
+
+            <form id="kycForm" enctype="multipart/form-data">
+              <input type="hidden" id="phoneNumber" name="phoneNumber">
+              <!-- Step 1: User Details -->
+              <div id="step1" class="step">
+                <h5><i class="bi bi-person-circle text-primary me-2"></i>Step 1: Enter Your Details</h5>
+                <div class="mb-3">
+                  <label for="fullName" class="form-label">Full Name <small class="text-muted">(e.g., John Doe)</small></label>
+                  <input type="text" class="form-control" id="fullName" name="fullName" required>
+                </div>
+                <div class="mb-3">
+                  <label for="dob" class="form-label">Date of Birth</label>
+                  <input type="date" class="form-control" id="dob" name="dob" required>
+                </div>
+                <div class="mb-3">
+                  <label for="address" class="form-label">Address <small class="text-muted">(e.g., 123 Main St, City)</small></label>
+                  <textarea class="form-control" id="address" name="address" rows="3" required></textarea>
+                </div>
+                <button type="button" class="btn btn-primary" onclick="nextStep(2)">Next</button>
+              </div>
+
+              <!-- Step 2: Select Document Type -->
+              <div id="step2" class="step d-none">
+                <h5><i class="bi bi-card-text text-primary me-2"></i>Step 2: Select Document Type</h5>
+                <p class="text-muted">Choose the type of KYC document you want to upload.</p>
+                <div class="mb-3">
+                  <label for="documentType" class="form-label">Document Type</label>
+                  <select class="form-select" id="documentType" name="documentType" required>
+                    <option value="">Select Document Type</option>
+                    <option value="Aadhaar Card">Aadhaar Card</option>
+                    <option value="PAN Card">PAN Card</option>
+                    <option value="Voter ID">Voter ID</option>
+                    <option value="Passport">Passport</option>
+                    <option value="Driving License">Driving License</option>
+                  </select>
+                </div>
+                <button type="button" class="btn btn-secondary" onclick="prevStep(1)">Back</button>
+                <button type="button" class="btn btn-primary" onclick="nextStep(3)">Next</button>
+              </div>
+
+              <!-- Step 3: Scan Document -->
+              <div id="step3" class="step d-none">
+                <h5><i class="bi bi-camera text-primary me-2"></i>Step 3: Scan Document</h5>
+                <p class="text-muted">Take a photo or upload the selected document. Ensure it's clear and readable.</p>
+                <div class="mb-3">
+                  <div id="documentDropZone" class="border border-dashed p-4 text-center">
+                    <p>Drop file here or <label for="idDocument" class="text-primary" style="cursor: pointer;">browse</label></p>
+                    <input type="file" class="d-none" id="idDocument" name="idDocument" accept="image/*" required>
+                  </div>
+                  <div id="documentPreview" class="mt-3"></div>
+                  <div id="documentQualityHints" class="mt-3"></div>
+                </div>
+                <button type="button" class="btn btn-secondary" onclick="prevStep(2)">Back</button>
+                <button type="button" class="btn btn-primary" onclick="nextStep(4)">Next</button>
+              </div>
+
+              <!-- Step 4: Upload Photograph -->
+              <div id="step4" class="step d-none">
+                <h5><i class="bi bi-person-bounding-box text-primary me-2"></i>Step 4: Upload Photograph</h5>
+                <p class="text-muted">Upload a recent passport-size photograph for verification.</p>
+                <div class="mb-3">
+                  <div id="photoDropZone" class="border border-dashed p-4 text-center">
+                    <p>Drop photo here or <label for="photograph" class="text-primary" style="cursor: pointer;">browse</label></p>
+                    <input type="file" class="d-none" id="photograph" name="photograph" accept="image/*" required>
+                  </div>
+                  <div id="photoPreview" class="mt-3"></div>
+                </div>
+                <button type="button" class="btn btn-secondary" onclick="prevStep(3)">Back</button>
+                <button type="button" class="btn btn-primary" onclick="nextStep(5)">Next</button>
+              </div>
+
+              <!-- Step 5: Real-time Verification -->
+              <div id="step5" class="step d-none">
+                <h5><i class="bi bi-check-circle text-primary me-2"></i>Step 5: Real-time Verification</h5>
+                <p class="text-muted">Take a real-time photo for live verification.</p>
+                <div class="mb-3">
+                  <div id="livePhotoContainer" class="text-center">
+                    <video id="liveVideo" class="border" style="max-width: 100%; height: auto;"></video>
+                    <br>
+                    <button type="button" class="btn btn-primary mt-2" id="captureBtn">Capture Photo</button>
+                    <canvas id="liveCanvas" style="display: none;"></canvas>
+                  </div>
+                  <div id="livePhotoPreview" class="mt-3"></div>
+                  <input type="file" class="d-none" id="livePhoto" name="livePhoto" accept="image/*" required>
+                </div>
+                <button type="button" class="btn btn-secondary" onclick="prevStep(4)">Back</button>
+                <button type="button" class="btn btn-primary" onclick="nextStep(6)">Next</button>
+              </div>
+
+              <!-- Step 6: Verify and Submit -->
+              <div id="step6" class="step d-none">
+                <h5><i class="bi bi-check-circle text-primary me-2"></i>Step 6: Verify and Submit</h5>
+                <p>Review your details and submit for instant verification.</p>
+                <div id="summary"></div>
+                <button type="button" class="btn btn-secondary" onclick="prevStep(5)">Back</button>
+                <button type="button" class="btn btn-success" onclick="nextStep(7)">Submit KYC</button>
+                <div class="mt-3">
+                  <button type="button" class="btn btn-outline-primary btn-sm" onclick="goHome()">
+                    <i class="bi bi-house me-1"></i>Back to Home
+                  </button>
+                </div>
+              </div>
+
+              <!-- Step 7: Validation Results -->
+              <div id="step7" class="step d-none">
+                <h5><i class="bi bi-shield-check text-primary me-2"></i>Step 7: Validation Results</h5>
+                <p>Here are the validation results for your KYC submission.</p>
+                <ul class="list-group list-group-flush mb-3">
+                  <li class="list-group-item">
+                    <i class="bi bi-check-circle-fill text-success me-2" id="icon-dob"></i>
+                    DOB matches ID and confirms 18+.
+                  </li>
+                  <li class="list-group-item">
+                    <i class="bi bi-x-circle-fill text-danger me-2" id="icon-doc"></i>
+                    Document is clear and visible.
+                  </li>
+                  <li class="list-group-item">
+                    <i class="bi bi-x-circle-fill text-danger me-2" id="icon-photo"></i>
+                    Passport photo matches the live photo.
+                  </li>
+                </ul>
+                <div id="validationResults" class="mt-3">
+                  <!-- Validation results will be displayed here -->
+                </div>
+                <div class="mt-3">
+                  <button type="button" class="btn btn-secondary" onclick="prevStep(6)">Back</button>
+                  <button type="button" class="btn btn-success" id="finalSubmitBtn" onclick="finalSubmit()">Complete KYC</button>
+                  <button type="button" class="btn btn-outline-primary btn-sm ms-2" onclick="goHome()">
+                    <i class="bi bi-house me-1"></i>Back to Home
+                  </button>
+                </div>
+              </div>
+            </form>
+            <div id="result" class="mt-3"></div>
+            <div id="error-message" class="alert alert-danger mt-3" style="display: none;"></div>
+            <div id="attempt-info" class="mt-3" style="display: none;">Current attempt: <span id="current-attempt">1</span>/3</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help Modal -->
+  <div class="modal fade" id="helpModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content" style="background: linear-gradient(135deg, #171a18 0%, #03420c 100%); color: white;">
+        
+        <div class="modal-header" style="border-bottom: 1px solid rgba(255,255,255,0.2);">
+          <h5 class="modal-title" style="color: white;">KYC Help</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+          <p><strong>Step 1:</strong> Fill in your basic details accurately.</p>
+          <p><strong>Step 2:</strong> Select the type of KYC document you want to upload.</p>
+          <p><strong>Step 3:</strong> Scan or upload the selected document. Ensure it's clear and readable.</p>
+          <p><strong>Step 4:</strong> Upload a recent passport-size photograph.</p>
+          <p><strong>Step 5:</strong> Take a real-time photo for live verification.</p>
+          <p><strong>Step 6:</strong> Review your details and proceed to validation.</p>
+          <p><strong>Step 7:</strong> View validation results and complete KYC if all checks pass.</p>
+          <p>If issues arise, re-upload or contact support.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Set phone number from localStorage
+    document.getElementById('phoneNumber').value = localStorage.getItem('phoneNumber') || '';
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
