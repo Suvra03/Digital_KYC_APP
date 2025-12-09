@@ -55,4 +55,3 @@ Troubleshooting:
 - Check console for error messages
 - Database issues: Run fix-db.js
 
-Note: This is a demo application. In production, implement proper OTP sending, secure storage, and additional security measures.
